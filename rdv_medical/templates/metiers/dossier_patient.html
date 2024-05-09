@@ -1,0 +1,57 @@
+{% extends 'base.html' %}
+{% load static %}
+
+{% block content %}
+    <section class="dentist-area  section-padding-100-50 bg-white">
+
+        <div class="container" style="align-items: center; justify-content: center;display: flex;">
+            <div class="col-12 col-sm-6 col-md-4">
+
+
+                <h3 style="align-items: center;justify-content: center;display: flex"> Mes Dossiers Patients</h3>
+
+                </br >
+                </br >
+            </div>
+
+        </div>
+
+    </section>
+
+
+    <section class="dentist-area section-padding-100-50 bg-white">
+
+        <div class="container">
+
+            <table class="table">
+                <thead>
+                <tr>
+                    <th scope="col">Nom</th>
+                    <th scope="col">Prenom</th>
+                    <th scope="col">Antecedant</th>
+                    <th scope="col">Alergies</th>
+                    <th scope="col">Medicaments Actuel</th>
+
+                </tr>
+                </thead>
+                <tbody>
+
+                {% for doc in dossier %}
+
+                        <tr>
+
+                            <td>{{ doc.patient.first_name }}</td>
+                            <td>{{ doc.patient.last_name }}</td>
+                            <td> {{ doc.antecedant }}</td>
+                            <td> {{ doc.allergie }}</td>
+                            <td> {{ doc.medicament_actuel }}</td>
+                            
+                        </tr>
+                {% endfor %}
+                </tbody>
+
+            </table>
+        </div>
+    </section>
+
+{% endblock %}

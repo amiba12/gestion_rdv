@@ -1,0 +1,65 @@
+{% extends 'base.html' %}
+{% load static %}
+
+{% block content %}
+    <section class="dentist-area  section-padding-100-50 bg-white">
+
+        <div class="container" style="align-items: center; justify-content: center;display: flex;">
+            <div class="col-12 col-sm-6 col-md-4">
+
+
+                <h3 style="align-items: center;justify-content: center;display: flex"> Mes Rendez-vous</h3>
+
+                </br >
+                </br >
+            </div>
+
+        </div>
+
+    </section>
+
+
+    <section class="dentist-area section-padding-100-50 bg-white">
+
+        <div class="container">
+
+            <table class="table">
+                <thead>
+                <tr>
+                    <th scope="col">Doteur</th>
+                    <th scope="col">Date</th>
+                    <th scope="col">Début</th>
+                    <th scope="col">Fin</th>
+                    <th scope="col">Adresse</th>
+                    <th scope="col">Actions</th>
+
+                </tr>
+                </thead>
+                <tbody>
+
+                {% for patient in rdv %}
+
+                    {% if request.user.id == patient.patient_id %}
+                        <tr>
+
+                            <td>{{ patient.docteurs }}</td>
+                            <td> {{ patient.date }}</td>
+                            <td> {{ patient.debut }}</td>
+                            <td> {{ patient.fin }}</td>
+                            <td> {{ patient.location }}</td>
+                            <td>
+
+                                <a href="{% url 'metiers:delete-patient' patient.id %}">
+                                    <span class="bi bi-trash"></span>
+                                </a>
+                            </td>
+                        </tr>
+                    {% endif %}
+                {% endfor %}
+                </tbody>
+
+            </table>
+        </div>
+    </section>
+
+{% endblock %}
