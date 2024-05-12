@@ -1,14 +1,10 @@
-from urllib import request
-from django.shortcuts import render, get_object_or_404, redirect, HttpResponseRedirect
-from django.utils import timezone
-from django.contrib import messages
 from django.contrib.auth.decorators import login_required
 from django.http import Http404
 from django.urls import reverse_lazy
 from django.utils.decorators import method_decorator
 from personnes.models import *
 from .decorators import user_is_patient, user_is_doctor, user_is_secretaire
-from django.views.generic import  UpdateView, CreateView, ListView, DetailView, DeleteView, TemplateView
+from django.views.generic import  UpdateView, CreateView, ListView, DeleteView, TemplateView
 from django.views.generic.edit import DeleteView, UpdateView
 from personnes.forms import *
 from .forms import *
@@ -16,7 +12,7 @@ from .models import *
 
 
 
-class EditPatientProfileView(UpdateView):
+class EditPatientProfile(UpdateView):
     model = Patient
     form_class = PatientProfileUpdateForm
     context_object_name = 'patient'
@@ -101,15 +97,13 @@ class EditDoctorProfileView(UpdateView):
 
 
 
-
-
-class IndexPageView(TemplateView):
+class IndexPage(TemplateView):
 
     template_name = "index.html"
 
 
 
-class HomePageView(ListView):
+class HomePage(ListView):
     paginate_by = 9
     model = Docteur
     context_object_name = 'docteurs'
@@ -119,7 +113,7 @@ class HomePageView(ListView):
         return self.model.objects.all().order_by('-id')
 
 
-class ConsulterRdvView(ListView):
+class ConsulterRdv(ListView):
     model = RendezVous
     context_object_name = 'rdv'
     template_name = "metiers/consulter_rdv.html"
@@ -127,31 +121,7 @@ class ConsulterRdvView(ListView):
     def get_queryset(self):
         return self.model.objects.filter(patient_id=self.request.user.id).order_by('-id')
 
-class PatientRdvPageView(ListView):
-    model = RendezVous
-    context_object_name = 'rdv'
-    template_name = "metiers/p_consulter_rdv.html"
-
-    def get_queryset(self):
-        return self.model.objects.filter(patient_id=self.request.user.id).order_by('-id')
-
-class SecretaireRdvPageView(ListView):
-    model = RendezVous
-    context_object_name = 'rdv'
-    template_name = "metiers/s_consulter_rdv.html"
-
-    def get_queryset(self):
-        return self.model.objects.filter().order_by('-id')
-
-class PatientDossierPageView(ListView):
-    model = DossierPatient
-    context_object_name = 'dossier'
-    template_name = "metiers/dossier_patient.html"
-
-    def get_queryset(self):
-        return self.model.objects.filter().order_by('-id')
-
-class DocteurRdvPageView(ListView):
+class ConsulterRdvDocteur(ListView):
     model = RendezVous
     context_object_name = 'rdv'
     template_name = "metiers/d_consulter_rdv.html"
@@ -159,50 +129,21 @@ class DocteurRdvPageView(ListView):
     def get_queryset(self):
         return self.model.objects.filter().order_by('-id')
 
-class ServiceView(TemplateView):
+class Service(TemplateView):
     template_name = 'metiers/services.html'
 
 
 
 
-class PrendreRdvPatientPage(CreateView):
-    template_name = 'metiers/prendre_rdv.html'
-    form_class = PrendreRdvPatientForm
-    extra_context = {
-        'title': 'Prendre Rdv'
-    }
-    success_url = reverse_lazy('metiers:patient-prendre-rdv')
+#  Rdv Secretaire
 
-    @method_decorator(login_required(login_url=reverse_lazy('personnes:login')))
-    def dispatch(self, request, *args, **kwargs):
-
-        if not self.request.user.is_authenticated:
-            return reverse_lazy('personnes:login')
-        if self.request.user.is_authenticated and self.request.user.role != 'patient':
-            return reverse_lazy('personnes:login')
-        return super().dispatch(self.request, *args, **kwargs)
-
-    def form_valid(self, form):
-        form.instance.user = self.request.user
-        return super(PrendreRdvPatientPage, self).form_valid(form)
-
-    def post(self, request, *args, **kwargs):
-        self.object = None
-
-        form = self.get_form()
-        if form.is_valid():
-            return self.form_valid(form)
-        else:
-            return self.form_invalid(form)
-
-
-class SecretaireRdvPatientPage(CreateView):
+class PrendreRdvSecretaire(CreateView):
     template_name = 'metiers/s_prendre_rdv.html'
     form_class = SecretaireRdvPatientForm
     extra_context = {
         'title': 'Prendre Rdv'
     }
-    success_url = reverse_lazy('metiers:secretaire-prendre-rdv')
+    success_url = reverse_lazy('metiers:secretaire-consulter-rdv')
 
     @method_decorator(login_required(login_url=reverse_lazy('personnes:login')))
     def dispatch(self, request, *args, **kwargs):
@@ -215,7 +156,7 @@ class SecretaireRdvPatientPage(CreateView):
 
     def form_valid(self, form):
         form.instance.user = self.request.user
-        return super(SecretaireRdvPatientPage, self).form_valid(form)
+        return super(PrendreRdvSecretaire, self).form_valid(form)
 
     def post(self, request, *args, **kwargs):
         self.object = None
@@ -226,23 +167,68 @@ class SecretaireRdvPatientPage(CreateView):
         else:
             return self.form_invalid(form)
 
-
-class EditSecretaireRdvView(UpdateView):
+class EditRdvSecretaire(UpdateView):
     model = RendezVous
     form_class = SecretaireRdvUpdateForm
     context_object_name = 'secretaire'
     template_name = 'metiers/s_modifier_rdv.html'
     success_url = reverse_lazy('metiers:secretaire-consulter-rdv')
 
-class EditDossierPatient(UpdateView):
-    model = DossierPatient
-    form_class = EditDossierPatientForm
-    context_object_name = 'dossier_patient'
-    template_name = 'metiers/s_modifier_rdv.html'
-    success_url = reverse_lazy('metiers:docteur-consulter-dossier')
+class DeleteRdvSecretaire(DeleteView):
+    model = RendezVous
+    success_url = reverse_lazy('metiers:secretaire-consulter-rdv')
+
+class ConsulterRdvSecretaire(ListView):
+    model = RendezVous
+    context_object_name = 'rdv'
+    template_name = "metiers/s_consulter_rdv.html"
+
+    def get_queryset(self):
+        return self.model.objects.filter().order_by('-id')
 
 
-class EditRdvPatientPage(UpdateView):
+
+# Rdv Patient
+
+class PrendreRdvPatient(CreateView):
+    template_name = 'metiers/prendre_rdv.html'
+    form_class = PrendreRdvPatientForm
+    extra_context = {
+        'title': 'Prendre Rdv'
+    }
+    success_url = reverse_lazy('metiers:consulter-rdv')
+
+    @method_decorator(login_required(login_url=reverse_lazy('personnes:login')))
+    def dispatch(self, request, *args, **kwargs):
+
+        if not self.request.user.is_authenticated:
+            return reverse_lazy('personnes:login')
+        if self.request.user.is_authenticated and self.request.user.role != 'patient':
+            return reverse_lazy('personnes:login')
+        return super().dispatch(self.request, *args, **kwargs)
+
+    def form_valid(self, form):
+        form.instance.user = self.request.user
+        return super(PrendreRdvPatient, self).form_valid(form)
+
+    def post(self, request, *args, **kwargs):
+        self.object = None
+
+        form = self.get_form()
+        if form.is_valid():
+            return self.form_valid(form)
+        else:
+            return self.form_invalid(form)
+
+class ConsulterRdvPatient(ListView):
+    model = RendezVous
+    context_object_name = 'rdv'
+    template_name = "metiers/p_consulter_rdv.html"
+
+    def get_queryset(self):
+        return self.model.objects.filter(patient_id=self.request.user.id).order_by('-id')
+
+class EditRdvPatient(UpdateView):
     model = RendezVous
     form_class = PatientRdvUpdateForm
     context_object_name = 'patient'
@@ -251,36 +237,9 @@ class EditRdvPatientPage(UpdateView):
 
 
   
-class DossierCreateView(CreateView):
-    template_name = 'metiers/creer_dossier.html'
-    form_class = DossierCreateViewForm
-    extra_context = {
-        'title': 'New Dossier Patient'
-    }
-    success_url = reverse_lazy('metiers:docteur-consulter-dossier')
-
-    @method_decorator(login_required(login_url=reverse_lazy('personnes:login')))
-    def dispatch(self, request, *args, **kwargs):
-        if not self.request.user.is_authenticated:
-            return reverse_lazy('personnes:login')
-        if self.request.user.is_authenticated and self.request.user.role != 'doctor':
-            return reverse_lazy('personnes:login')
-        return super().dispatch(self.request, *args, **kwargs)
-
-    def form_valid(self, form):
-        form.instance.user = self.request.user
-        return super(DossierCreateView, self).form_valid(form)
-
-    def post(self, request, *args, **kwargs):
-        self.object = None
-        form = self.get_form()
-        if form.is_valid():
-            return self.form_valid(form)
-        else:
-            return self.form_invalid(form)
             
     
-class AgendatCreateView(CreateView):
+class CreerAgenda(CreateView):
     template_name = 'metiers/docteur_agenda.html'
     form_class = AgendaCreateViewForm
     extra_context = {
@@ -298,7 +257,7 @@ class AgendatCreateView(CreateView):
 
     def form_valid(self, form):
         form.instance.user = self.request.user
-        return super(AgendatCreateView, self).form_valid(form)
+        return super(CreerAgenda, self).form_valid(form)
 
     def post(self, request, *args, **kwargs):
         self.object = None
@@ -308,12 +267,52 @@ class AgendatCreateView(CreateView):
         else:
             return self.form_invalid(form)
 
-class SecretaireDeleteRdvView(DeleteView):
-    model = RendezVous
-    success_url = reverse_lazy('metiers:secretaire-consulter-rdv')
 
+# Dossier Patient
 
+class CreerDossier(CreateView):
+    template_name = 'metiers/creer_dossier.html'
+    form_class = DossierCreateViewForm
+    extra_context = {
+        'title': 'New Dossier Patient'
+    }
+    success_url = reverse_lazy('metiers:docteur-consulter-dossier')
 
-class DeleteDossierPatient(DeleteView):
+    @method_decorator(login_required(login_url=reverse_lazy('personnes:login')))
+    def dispatch(self, request, *args, **kwargs):
+        if not self.request.user.is_authenticated:
+            return reverse_lazy('personnes:login')
+        if self.request.user.is_authenticated and self.request.user.role != 'doctor':
+            return reverse_lazy('personnes:login')
+        return super().dispatch(self.request, *args, **kwargs)
+
+    def form_valid(self, form):
+        form.instance.user = self.request.user
+        return super(CreerDossier, self).form_valid(form)
+
+    def post(self, request, *args, **kwargs):
+        self.object = None
+        form = self.get_form()
+        if form.is_valid():
+            return self.form_valid(form)
+        else:
+            return self.form_invalid(form)
+
+class EditDossier(UpdateView):
+    model = DossierPatient
+    form_class = EditDossierPatientForm
+    context_object_name = 'dossier_patient'
+    template_name = 'metiers/s_modifier_rdv.html'
+    success_url = reverse_lazy('metiers:docteur-consulter-dossier')
+
+class ConsulterDossier(ListView):
+    model = DossierPatient
+    context_object_name = 'dossier'
+    template_name = "metiers/dossier_patient.html"
+
+    def get_queryset(self):
+        return self.model.objects.filter().order_by('-id')
+
+class DeleteDossier(DeleteView):
     model = DossierPatient
     success_url = reverse_lazy('metiers:docteur-consulter-dossier')

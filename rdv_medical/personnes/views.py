@@ -6,12 +6,12 @@ from personnes.forms import *
 from personnes.models import *
 
 
-class RegisterPatientView(CreateView):
+class InscriptionPatient(CreateView):
     """
         Provides the ability to register as a Patient.
     """
     model = Patient
-    form_class = PatientRegistrationForm
+    form_class = InscriptionPatientForm
     template_name = 'personnes/patients/inscription.html'
     success_url = '/'
 
@@ -38,12 +38,12 @@ class RegisterPatientView(CreateView):
             return render(request, 'personnes/patients/inscription.html', {'form': form})
 
 
-class RegisterDoctorView(CreateView):
+class InscriptionDoctor(CreateView):
     """
        Provides the ability to register as a Doctor.
     """
     model = Docteur
-    form_class = DoctorRegistrationForm
+    form_class = InscriptionDocteurForm
     template_name = 'personnes/docteurs/inscription.html'
     success_url = '/'
 
@@ -69,12 +69,12 @@ class RegisterDoctorView(CreateView):
         else:
             return render(request, 'personnes/docteurs/inscription.html', {'form': form})
 
-class RegisterSecretaireView(CreateView):
+class InscriptionSecretaire(CreateView):
     """
         Provides the ability to register as a Patient.
     """
     model = Secretaire
-    form_class = SecretaireRegistrationForm
+    form_class = InscriptionSecretaireForm
     template_name = 'personnes/secretaires/inscription.html'
     success_url = '/'
 

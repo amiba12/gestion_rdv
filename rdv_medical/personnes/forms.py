@@ -1,6 +1,3 @@
-from tkinter import SE, Widget
-from turtle import textinput
-from typing_extensions import Self
 from django import forms
 from django.contrib.auth import authenticate
 from django.contrib.auth.forms import UserCreationForm
@@ -8,12 +5,12 @@ from bootstrap_datepicker_plus.widgets import DatePickerInput
 from personnes.models import *
 from metiers.models import *
 
-from bootstrap_datepicker_plus.widgets import DatePickerInput, TimePickerInput
+from bootstrap_datepicker_plus.widgets import DatePickerInput
 
-class PatientRegistrationForm(UserCreationForm):
+class InscriptionPatientForm(UserCreationForm):
 
     def __init__(self, *args, **kwargs):
-        super(PatientRegistrationForm, self).__init__(*args, **kwargs)
+        super(InscriptionPatientForm, self).__init__(*args, **kwargs)
         self.fields['gender'].required = True
         self.fields['first_name'].label = ""
         self.fields['last_name'].label = ""
@@ -108,10 +105,10 @@ class PatientRegistrationForm(UserCreationForm):
         return user
 
 
-class DoctorRegistrationForm(UserCreationForm):
+class InscriptionDocteurForm(UserCreationForm):
 
     def __init__(self, *args, **kwargs):
-        super(DoctorRegistrationForm, self).__init__(*args, **kwargs)
+        super(InscriptionDocteurForm, self).__init__(*args, **kwargs)
         self.fields['gender'].required = True
         self.fields['first_name'].label = ""
         self.fields['last_name'].label = ""
@@ -211,10 +208,10 @@ class DoctorRegistrationForm(UserCreationForm):
         return user
 
 
-class SecretaireRegistrationForm(UserCreationForm):
+class InscriptionSecretaireForm(UserCreationForm):
 
     def __init__(self, *args, **kwargs):
-        super(SecretaireRegistrationForm, self).__init__(*args, **kwargs)
+        super(InscriptionSecretaireForm, self).__init__(*args, **kwargs)
         self.fields['gender'].required = True
         self.fields['first_name'].label = ""
         self.fields['last_name'].label = ""
@@ -339,8 +336,6 @@ class UserLoginForm(forms.Form):
     def get_user(self):
         return self.user
 
-
-
 class PatientProfileUpdateForm(forms.ModelForm):
 
     def __init__(self, *args, **kwargs):
@@ -349,7 +344,6 @@ class PatientProfileUpdateForm(forms.ModelForm):
     class Meta:
         model = Patient
         fields = ['gender', 'first_name', 'last_name', 'naissance', 'email', 'phone_number', 'adresse' ]
-
 
 class SecretaireProfileUpdateForm(forms.ModelForm):
 
@@ -370,44 +364,4 @@ class DoctorProfileUpdateForm(forms.ModelForm):
         model = Docteur
         fields = ['gender', 'first_name', 'last_name', 'naissance', 'email', 'service', 'specialite', 'phone_number', 'adresse']
 
-class SecretaireRdvUpdateForm(forms.ModelForm):
-    def __init__(self, *args, **kwargs):
-        super(SecretaireRdvUpdateForm, self).__init__(*args, **kwargs)
-        self.fields["date"].widget = DatePickerInput()
-        self.fields["debut"].widget = TimePickerInput()
-        self.fields["fin"].widget = TimePickerInput()
-         
-    class Meta:
-        model = RendezVous
-        fields = ['patient','docteurs', 'date', 'debut', 'fin', 'location','motif']
 
-class EditDossierPatientForm(forms.ModelForm):
-    def __init__(self, *args, **kwargs):
-        super(EditDossierPatientForm, self).__init__(*args, **kwargs)
-
-         
-    class Meta:
-        model = DossierPatient
-        fields = ['patient','antecedant', 'allergie', 'medicament_actuel']
-
-class PatientRdvUpdateForm(forms.ModelForm):
-    def __init__(self, *args, **kwargs):
-        super(PatientRdvUpdateForm, self).__init__(*args, **kwargs)
-        self.fields["date"].widget = DatePickerInput()
-        self.fields["debut"].widget = TimePickerInput()
-        self.fields["fin"].widget = TimePickerInput()
-
-    class Meta:
-        model = RendezVous
-        fields = ['patient', 'docteurs','date', 'debut', 'location', 'fin', 'motif']
-
-
-class secretaireRdvUpdateForm(forms.ModelForm):
-    def __init__(self, *args, **kwargs):
-        super(secretaireRdvUpdateForm, self).__init__(*args, **kwargs)
-        self.fields["debut"].widget = TimePickerInput()
-        self.fields["fin"].widget = TimePickerInput()
-
-    class Meta:
-        model = RendezVous
-        fields = ['patient', 'docteurs','date', 'debut', 'location', 'fin', 'motif']

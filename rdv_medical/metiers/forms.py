@@ -1,73 +1,8 @@
-from ast import mod
-from urllib import request
 from django import forms
 from .models import *
 from bootstrap_datepicker_plus.widgets import DatePickerInput, TimePickerInput
 
-
-
-
-class SecretaireRdvPatientForm(forms.ModelForm):
-    def __init__(self, *args, **kwargs):
-        super(SecretaireRdvPatientForm, self).__init__(*args, **kwargs)
-        self.fields['date'].label = ""
-        self.fields['debut'].label = ""
-        self.fields['fin'].label = ""
-        self.fields['motif'].label = ""
-        self.fields['patient'].label=""
-        self.fields['location'].label=""
-        self.fields['patient'].widget.attrs.update(
-            {
-                'placeholder': 'Nom Prenom',
-            }
-        ) 
-        self.fields["date"].widget = DatePickerInput()
-        self.fields['date'].widget.attrs.update(
-            {
-                'placeholder': 'Date',
-            }
-        )
-        self.fields["debut"].widget = TimePickerInput()
-        self.fields['debut'].widget.attrs.update(
-            {
-                'placeholder': 'Heure de Début',
-            }
-        )
-        self.fields["fin"].widget = TimePickerInput()
-        self.fields['fin'].widget.attrs.update(
-            {
-                'placeholder': 'Heure de Fin',
-            }
-        )
-        self.fields['location'].widget.attrs.update(
-            {
-                'placeholder': 'Lieu',
-            }
-        )
-        self.fields['motif'].widget.attrs.update(
-            {
-                'placeholder': 'Motif',
-            }
-        )
-  
-    class Meta:
-        model = RendezVous
-        fields = ['patient','docteurs', 'date', 'debut', 'fin', 'location','motif']
-
-    def is_valid(self):
-        valid = super(SecretaireRdvPatientForm, self).is_valid()
-
-        # if already valid, then return True
-        if valid:
-            return valid
-        return valid
-
-    def save(self, commit=True):
-        appointment = super(SecretaireRdvPatientForm, self).save(commit=False)
-        if commit:
-            appointment.save()
-        return appointment
-
+# Patient
 
 class PrendreRdvPatientForm(forms.ModelForm):
     def __init__(self, *args, **kwargs):
@@ -77,7 +12,7 @@ class PrendreRdvPatientForm(forms.ModelForm):
         self.fields['fin'].label = ""
         self.fields['motif'].label = ""
         self.fields['patient'].label=""
-        self.fields['location'].label=""
+        self.fields['adresse'].label=""
         self.fields['patient'].widget.attrs.update(
             {
                 'placeholder': 'Nom Prenom',
@@ -101,9 +36,9 @@ class PrendreRdvPatientForm(forms.ModelForm):
                 'placeholder': 'Heure de Fin',
             }
         )
-        self.fields['location'].widget.attrs.update(
+        self.fields['adresse'].widget.attrs.update(
             {
-                'placeholder': 'Lieu',
+                'placeholder': 'Adresse',
             }
         )
         self.fields['motif'].widget.attrs.update(
@@ -114,7 +49,7 @@ class PrendreRdvPatientForm(forms.ModelForm):
   
     class Meta:
         model = RendezVous
-        fields = ['patient','docteurs', 'date', 'debut', 'fin', 'location','motif']
+        fields = ['patient','docteurs', 'date', 'debut', 'fin', 'adresse','motif']
 
     def is_valid(self):
         valid = super(PrendreRdvPatientForm, self).is_valid()
@@ -130,8 +65,97 @@ class PrendreRdvPatientForm(forms.ModelForm):
             appointment.save()
         return appointment
 
+class PatientRdvUpdateForm(forms.ModelForm):
+    def __init__(self, *args, **kwargs):
+        super(PatientRdvUpdateForm, self).__init__(*args, **kwargs)
+        self.fields["date"].widget = DatePickerInput()
+        self.fields["debut"].widget = TimePickerInput()
+        self.fields["fin"].widget = TimePickerInput()
+
+    class Meta:
+        model = RendezVous
+        fields = ['patient', 'docteurs','date', 'debut', 'adresse', 'fin', 'motif']
 
 
+
+
+
+# Secretaire
+
+class SecretaireRdvPatientForm(forms.ModelForm):
+    def __init__(self, *args, **kwargs):
+        super(SecretaireRdvPatientForm, self).__init__(*args, **kwargs)
+        self.fields['date'].label = ""
+        self.fields['debut'].label = ""
+        self.fields['fin'].label = ""
+        self.fields['motif'].label = ""
+        self.fields['patient'].label=""
+        self.fields['adresse'].label=""
+        self.fields['patient'].widget.attrs.update(
+            {
+                'placeholder': 'Nom Prenom',
+            }
+        ) 
+        self.fields["date"].widget = DatePickerInput()
+        self.fields['date'].widget.attrs.update(
+            {
+                'placeholder': 'Date',
+            }
+        )
+        self.fields["debut"].widget = TimePickerInput()
+        self.fields['debut'].widget.attrs.update(
+            {
+                'placeholder': 'Heure de Début',
+            }
+        )
+        self.fields["fin"].widget = TimePickerInput()
+        self.fields['fin'].widget.attrs.update(
+            {
+                'placeholder': 'Heure de Fin',
+            }
+        )
+        self.fields['adresse'].widget.attrs.update(
+            {
+                'placeholder': 'Adresse',
+            }
+        )
+        self.fields['motif'].widget.attrs.update(
+            {
+                'placeholder': 'Motif',
+            }
+        )
+  
+    class Meta:
+        model = RendezVous
+        fields = ['patient','docteurs', 'date', 'debut', 'fin', 'adresse','motif']
+
+    def is_valid(self):
+        valid = super(SecretaireRdvPatientForm, self).is_valid()
+
+        # if already valid, then return True
+        if valid:
+            return valid
+        return valid
+
+    def save(self, commit=True):
+        appointment = super(SecretaireRdvPatientForm, self).save(commit=False)
+        if commit:
+            appointment.save()
+        return appointment
+
+class SecretaireRdvUpdateForm(forms.ModelForm):
+    def __init__(self, *args, **kwargs):
+        super(SecretaireRdvUpdateForm, self).__init__(*args, **kwargs)
+        self.fields["date"].widget = DatePickerInput()
+        self.fields["debut"].widget = TimePickerInput()
+        self.fields["fin"].widget = TimePickerInput()
+         
+    class Meta:
+        model = RendezVous
+        fields = ['patient','docteurs', 'date', 'debut', 'fin', 'adresse','motif']
+
+
+# Docteur
 
 class DossierCreateViewForm(forms.ModelForm):
     def __init__(self, *args, **kwargs):
@@ -180,6 +204,14 @@ class DossierCreateViewForm(forms.ModelForm):
         if commit:
             appointment.save()
         return appointment
+class EditDossierPatientForm(forms.ModelForm):
+    def __init__(self, *args, **kwargs):
+        super(EditDossierPatientForm, self).__init__(*args, **kwargs)
+
+         
+    class Meta:
+        model = DossierPatient
+        fields = ['patient','antecedant', 'allergie', 'medicament_actuel']
 
 
 
@@ -191,7 +223,7 @@ class AgendaCreateViewForm(forms.ModelForm):
         self.fields['start_time'].label = ""
         self.fields['end_time'].label = ""
         self.fields['hospital_name'].label = ""
-        self.fields['location'].label = ""
+        self.fields['adresse'].label = ""
 
 
         self.fields['docteur'].widget.attrs.update(
@@ -220,7 +252,7 @@ class AgendaCreateViewForm(forms.ModelForm):
                 'placeholder': 'Nom Hopital',
             }
         )
-        self.fields['location'].widget.attrs.update(
+        self.fields['adresse'].widget.attrs.update(
             {
                 'placeholder': 'Adresse',
             }
@@ -229,7 +261,7 @@ class AgendaCreateViewForm(forms.ModelForm):
   
     class Meta:
         model = Agenda
-        fields = ['docteur','date', 'start_time', 'end_time', 'hospital_name', 'location' ]
+        fields = ['docteur','date', 'start_time', 'end_time', 'hospital_name', 'adresse' ]
 
     def is_valid(self):
         valid = super(AgendaCreateViewForm, self).is_valid()

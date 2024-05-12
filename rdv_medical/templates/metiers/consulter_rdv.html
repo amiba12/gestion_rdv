@@ -32,7 +32,6 @@
                     <th scope="col">Fin</th>
                     <th scope="col">Adresse</th>
                     <th scope="col">Modifier</th>
-                    <th scope="col">Supprimer</th>
 
                 </tr>
                 </thead>
@@ -46,17 +45,13 @@
                             <td> {{ patient.date }}</td>
                             <td> {{ patient.debut }}</td>
                             <td> {{ patient.fin }}</td>
-                            <td> {{ patient.location }}</td>
+                            <td> {{ patient.adresse }}</td>
                             <td>
                                 <a href="{% url 'metiers:patient-modifier-rdv' pk=patient.id %}">
                                     <i class="bi bi-pencil-square"></i>
                                 </a>
                             </td>
-                            <td>
-                                <a href="{% url 'metiers:secretaire-supprimer-rdv' pk=patient.id %}">
-                                    <i class="bi bi-trash"></i>
-                                </a>
-                            </td>
+                            
                         </tr>
                 {% endfor %}
                 </tbody>
