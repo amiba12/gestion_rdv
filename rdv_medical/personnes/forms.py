@@ -1,4 +1,6 @@
-from tkinter import SE
+from tkinter import SE, Widget
+from turtle import textinput
+from typing_extensions import Self
 from django import forms
 from django.contrib.auth import authenticate
 from django.contrib.auth.forms import UserCreationForm
@@ -326,7 +328,6 @@ class UserLoginForm(forms.Form):
 
         if email and password:
             self.user = authenticate(email=email, password=password)
-
             if self.user is None:
                 raise forms.ValidationError("User Does Not Exist.")
             if not self.user.check_password(password):
@@ -372,6 +373,7 @@ class DoctorProfileUpdateForm(forms.ModelForm):
 class SecretaireRdvUpdateForm(forms.ModelForm):
     def __init__(self, *args, **kwargs):
         super(SecretaireRdvUpdateForm, self).__init__(*args, **kwargs)
+        self.fields["date"].widget = DatePickerInput()
         self.fields["debut"].widget = TimePickerInput()
         self.fields["fin"].widget = TimePickerInput()
          
@@ -379,13 +381,33 @@ class SecretaireRdvUpdateForm(forms.ModelForm):
         model = RendezVous
         fields = ['patient','docteurs', 'date', 'debut', 'fin', 'location','motif']
 
+class EditDossierPatientForm(forms.ModelForm):
+    def __init__(self, *args, **kwargs):
+        super(EditDossierPatientForm, self).__init__(*args, **kwargs)
+
+         
+    class Meta:
+        model = DossierPatient
+        fields = ['patient','antecedant', 'allergie', 'medicament_actuel']
 
 class PatientRdvUpdateForm(forms.ModelForm):
     def __init__(self, *args, **kwargs):
         super(PatientRdvUpdateForm, self).__init__(*args, **kwargs)
+        self.fields["date"].widget = DatePickerInput()
         self.fields["debut"].widget = TimePickerInput()
         self.fields["fin"].widget = TimePickerInput()
-         
+
     class Meta:
         model = RendezVous
-        fields = ['patient','docteurs', 'date', 'debut', 'fin', 'location','motif']
+        fields = ['patient', 'docteurs','date', 'debut', 'location', 'fin', 'motif']
+
+
+class secretaireRdvUpdateForm(forms.ModelForm):
+    def __init__(self, *args, **kwargs):
+        super(secretaireRdvUpdateForm, self).__init__(*args, **kwargs)
+        self.fields["debut"].widget = TimePickerInput()
+        self.fields["fin"].widget = TimePickerInput()
+
+    class Meta:
+        model = RendezVous
+        fields = ['patient', 'docteurs','date', 'debut', 'location', 'fin', 'motif']

@@ -30,8 +30,7 @@ class User(AbstractUser):
     USERNAME_FIELD = "email"
     REQUIRED_FIELDS = []
 
-    def __str__(self):
-        return f"{self.first_name} {self.last_name}"
+
 
 class Patient(User):
 
@@ -44,8 +43,7 @@ class Patient(User):
                                     })
     adresse = models.CharField(max_length=200, blank=False, null=True, default="")
 
-    def __unicode__(User):
-        return f"{User.first_name} {User.last_name}"
+
 
     objects = UserManager()
 
@@ -62,8 +60,6 @@ class Secretaire(User):
     adresse = models.CharField(max_length=200, blank=False, null=True, default="")
 
 
-    def __unicode__(User):
-        return f"{User.first_name} {User.last_name}"
 
     objects = UserManager()
 
@@ -81,7 +77,5 @@ class Docteur(User):
     service = models.CharField(max_length=200, blank=False, null=True, choices=SERVICES)
 
 
-    def __unicode__(User):
-        return f"{User.first_name} {User.last_name}"
 
     objects = UserManager()

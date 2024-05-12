@@ -31,6 +31,8 @@
                     <th scope="col">Antecedant</th>
                     <th scope="col">Alergies</th>
                     <th scope="col">Medicaments Actuel</th>
+                    <th scope="col">Modifier</th>
+                    <th scope="col">Supprimer</th>
 
                 </tr>
                 </thead>
@@ -45,7 +47,16 @@
                             <td> {{ doc.antecedant }}</td>
                             <td> {{ doc.allergie }}</td>
                             <td> {{ doc.medicament_actuel }}</td>
-                            
+                            <td>
+                                <a href="{% url 'metiers:docteur-modifier-dossier' pk=doc.id %}">
+                                    <i class="bi bi-pencil-square"></i>
+                                </a>
+                            </td>
+                            <td>
+                                <a href="{% url 'metiers:docteur-supprimer-dossier' pk=doc.id %}">
+                                    <i class="bi bi-trash"></i>
+                                </a>
+                            </td>
                         </tr>
                 {% endfor %}
                 </tbody>

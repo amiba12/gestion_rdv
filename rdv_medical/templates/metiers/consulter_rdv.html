@@ -31,30 +31,33 @@
                     <th scope="col">Début</th>
                     <th scope="col">Fin</th>
                     <th scope="col">Adresse</th>
-                    <th scope="col">Actions</th>
+                    <th scope="col">Modifier</th>
+                    <th scope="col">Supprimer</th>
 
                 </tr>
                 </thead>
                 <tbody>
-
+                   
                 {% for patient in rdv %}
-
-                    {% if request.user.id == patient.patient_id %}
+                    
                         <tr>
 
-                            <td>{{ patient.docteurs }}</td>
+                            <td>{{ patient.docteurs.first_name }} {{ patient.docteurs.last_name }}</td>
                             <td> {{ patient.date }}</td>
                             <td> {{ patient.debut }}</td>
                             <td> {{ patient.fin }}</td>
                             <td> {{ patient.location }}</td>
                             <td>
-
-                                <a href="{% url 'metiers:delete-patient' patient.id %}">
-                                    <span class="bi bi-trash"></span>
+                                <a href="{% url 'metiers:patient-modifier-rdv' pk=patient.id %}">
+                                    <i class="bi bi-pencil-square"></i>
+                                </a>
+                            </td>
+                            <td>
+                                <a href="{% url 'metiers:secretaire-supprimer-rdv' pk=patient.id %}">
+                                    <i class="bi bi-trash"></i>
                                 </a>
                             </td>
                         </tr>
-                    {% endif %}
                 {% endfor %}
                 </tbody>
 

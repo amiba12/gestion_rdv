@@ -9,7 +9,7 @@ from personnes.models import *
 
 
 class Agenda(models.Model):
-    docteur = models.ForeignKey(Docteur, on_delete=models.CASCADE)
+    docteur = models.ForeignKey(Docteur, on_delete=models.CASCADE, null=True)
     image = models.ImageField(null=True, blank=True)
     date = models.DateField(blank=True, null=True, default=datetime.today().strftime("%Y-%m-%d"))
     start_time = models.CharField(max_length=10)
@@ -29,8 +29,7 @@ class RendezVous(models.Model):
     location = models.CharField(max_length=100)
     motif = models.TextField()
 
-    def __str__(self):
-        return self.patient
+
 
 
 class DossierPatient(models.Model):

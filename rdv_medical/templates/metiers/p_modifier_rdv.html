@@ -15,7 +15,7 @@
                     <center> <h3> Patient Modifier Rendez-vous</h3></center>
                     {{ form.media }} 
                     <form action="" method="POST">{% csrf_token %}
-                        {% bootstrap_form form layout='inline' form_group_class='section-padding-100-0'%}
+                        {{ form|bootstrap }}
 
 
                         <div class="form-group section-padding-50-0">

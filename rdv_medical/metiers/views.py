@@ -118,13 +118,22 @@ class HomePageView(ListView):
     def get_queryset(self):
         return self.model.objects.all().order_by('-id')
 
-class PatientRdvPageView(ListView):
+
+class ConsulterRdvView(ListView):
     model = RendezVous
     context_object_name = 'rdv'
     template_name = "metiers/consulter_rdv.html"
 
     def get_queryset(self):
-        return self.model.objects.filter().order_by('-id')
+        return self.model.objects.filter(patient_id=self.request.user.id).order_by('-id')
+
+class PatientRdvPageView(ListView):
+    model = RendezVous
+    context_object_name = 'rdv'
+    template_name = "metiers/p_consulter_rdv.html"
+
+    def get_queryset(self):
+        return self.model.objects.filter(patient_id=self.request.user.id).order_by('-id')
 
 class SecretaireRdvPageView(ListView):
     model = RendezVous
@@ -217,67 +226,38 @@ class SecretaireRdvPatientPage(CreateView):
         else:
             return self.form_invalid(form)
 
+
 class EditSecretaireRdvView(UpdateView):
     model = RendezVous
     form_class = SecretaireRdvUpdateForm
     context_object_name = 'secretaire'
     template_name = 'metiers/s_modifier_rdv.html'
-    success_url = reverse_lazy('metiers:secretaire-modifier-rdv')
+    success_url = reverse_lazy('metiers:secretaire-consulter-rdv')
 
-    @method_decorator(login_required(login_url=reverse_lazy('personnes:login')))
-    @method_decorator(user_is_secretaire)
-    def dispatch(self, request, *args, **kwargs):
-        return super().dispatch(self.request, *args, **kwargs)
+class EditDossierPatient(UpdateView):
+    model = DossierPatient
+    form_class = EditDossierPatientForm
+    context_object_name = 'dossier_patient'
+    template_name = 'metiers/s_modifier_rdv.html'
+    success_url = reverse_lazy('metiers:docteur-consulter-dossier')
 
-    def get(self, request, *args, **kwargs):
-        try:
-            self.object = self.get_object()
-        except Http404:
-            raise Http404("User doesn't exists")
-        return self.render_to_response(self.get_context_data())
-
-    def get_object(self, queryset=None):
-        obj = self.request.user
-        print(obj)
-        if obj is None:
-            raise Http404("Patient doesn't exists")
-        return obj
 
 class EditRdvPatientPage(UpdateView):
     model = RendezVous
     form_class = PatientRdvUpdateForm
     context_object_name = 'patient'
     template_name = 'metiers/p_modifier_rdv.html'
-    success_url = reverse_lazy('metiers:patient-modifier-rdv')
-
-    @method_decorator(login_required(login_url=reverse_lazy('personnes:login')))
-    @method_decorator(user_is_patient)
-    def dispatch(self, request, *args, **kwargs):
-        return super().dispatch(self.request, *args, **kwargs)
-
-    def get(self, request, *args, **kwargs):
-        try:
-            self.object = self.get_object()
-        except Http404:
-            raise Http404("User doesn't exists")
-        return self.render_to_response(self.get_context_data())
-
-    def get_object(self, queryset=None):
-        obj = self.request.user
-        print(obj)
-        if obj is None:
-            raise Http404("Patient doesn't exists")
-        return obj
+    success_url = reverse_lazy('metiers:consulter-rdv')
 
 
-
+  
 class DossierCreateView(CreateView):
     template_name = 'metiers/creer_dossier.html'
     form_class = DossierCreateViewForm
     extra_context = {
         'title': 'New Dossier Patient'
     }
-    success_url = reverse_lazy('metiers:docteur-creer-dossier')
+    success_url = reverse_lazy('metiers:docteur-consulter-dossier')
 
     @method_decorator(login_required(login_url=reverse_lazy('personnes:login')))
     def dispatch(self, request, *args, **kwargs):
@@ -327,3 +307,13 @@ class AgendatCreateView(CreateView):
             return self.form_valid(form)
         else:
             return self.form_invalid(form)
+
+class SecretaireDeleteRdvView(DeleteView):
+    model = RendezVous
+    success_url = reverse_lazy('metiers:secretaire-consulter-rdv')
+
+
+
+class DeleteDossierPatient(DeleteView):
+    model = DossierPatient
+    success_url = reverse_lazy('metiers:docteur-consulter-dossier')
