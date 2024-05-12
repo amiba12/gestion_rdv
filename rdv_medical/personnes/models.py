@@ -8,14 +8,14 @@ GENDER_CHOICES = (
     ('male', 'M'),
     ('female', 'Mme '))
 SERVICES = (
-    ('Dentistry', "Dentistry"),
-    ('Cardiologie', "Cardiologie"),
-    ('ENT Specialists', "ENT Specialists"),
-    ('Astrology', 'Astrology'),
-    ('Neuroanatomy', 'Neuroanatomy'),
-    ('Blood Screening', 'Blood Screening'),
-    ('Eye Care', 'Eye Care'),
-    ('Physical Therapy', 'Physical Therapy'),
+    ('cardiologie', "Cardiologie"),
+    ('Odontologie', "Odontologie"),
+    ('Neurologie', "Neurologie"),
+    ('Dermatologie', 'Dermatologie'),
+    ('Gynécologie', 'Gynécologie'),
+    ('Depistage sanguin', 'Depistage sanguin'),
+    ('Ophtalmologie', 'Ophtalmologie'),
+    ('Thérapie phusique', 'Thérapie phusique'),
 )
 
 class User(AbstractUser):

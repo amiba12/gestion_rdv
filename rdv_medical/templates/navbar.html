@@ -57,7 +57,7 @@
                 {% elif request.user.is_authenticated and request.user.role == 'secretaire' %}
                 <li class="nav-item"><a class="nav-link me-lg-3" href="{% url 'metiers:index' %}">Accueil</a></li>
                 <li class="nav-item"><a class="nav-link me-lg-3" href="{% url 'metiers:service' %}">Services</a></li>
-                <li class="nav-item"><a class="nav-link me-lg-3" href="{% url 'metiers:secretaire-consulter-rdv' %}">Consuluter Rdv</a></li>
+                <li class="nav-item"><a class="nav-link me-lg-3" href="{% url 'metiers:secretaire-consulter-rdv' %}">Consulter Rdv</a></li>
                 <li class="nav-item"><a class="nav-link me-lg-3" href="{% url 'metiers:secretaire-prendre-rdv' %}">Prendre Rdv</a></li>
 
 
