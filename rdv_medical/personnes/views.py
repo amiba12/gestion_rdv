@@ -106,7 +106,7 @@ class LoginView(FormView):
     """
         Provides the ability to login as a user with an email and password
     """
-    success_url = '/home'
+    success_url = '/'
     form_class = UserLoginForm
     template_name = 'personnes/login.html'
 

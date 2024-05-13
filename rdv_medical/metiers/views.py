@@ -105,8 +105,8 @@ class IndexPage(TemplateView):
 
 class HomePage(ListView):
     paginate_by = 9
-    model = Docteur
-    context_object_name = 'docteurs'
+    model = Agenda
+    context_object_name = 'agenda'
     template_name = "home.html"
 
     def get_queryset(self):

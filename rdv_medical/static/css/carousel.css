@@ -25,10 +25,6 @@ body {
 
 }
 
-.carousel-caption p {
- color:red;
-
-}
 
 /* Declare heights because of positioning of img element */
 .carousel-item {

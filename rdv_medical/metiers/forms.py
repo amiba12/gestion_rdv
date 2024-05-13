@@ -232,21 +232,9 @@ class AgendaCreateViewForm(forms.ModelForm):
             }
         )
 
-        self.fields['date'].widget.attrs.update(
-            {
-                'placeholder': 'Date',
-            }
-        )        
-        self.fields['start_time'].widget.attrs.update(
-            {
-                'placeholder': 'Debut',
-            }
-        ) 
-        self.fields['end_time'].widget.attrs.update(
-            {
-                'placeholder': 'Fin',
-            }
-        )
+        self.fields["date"].widget = DatePickerInput()       
+        self.fields["start_time"].widget = TimePickerInput()
+        self.fields["end_time"].widget = TimePickerInput()
         self.fields['hospital_name'].widget.attrs.update(
             {
                 'placeholder': 'Nom Hopital',

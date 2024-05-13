@@ -28,6 +28,7 @@
             <table class="table">
                 <thead>
                 <tr>
+                    <th scope="col">Patient</th>
                     <th scope="col">Doteur</th>
                     <th scope="col">Date</th>
                     <th scope="col">Début</th>
@@ -38,8 +39,8 @@
                 </thead>
                 <tbody>
                 <tr>
-
-                    <td>{{ object.docteurs.first_name }} {{ object.docteurs.last_name }}</td>
+                    <td>{{ object.patient.first_name }} {{ object.patient.last_name }}</td>
+                    <td>{{ object.docteurs.docteur.first_name }} {{ object.docteurs.docteur.last_name }}</td>
                     <td> {{ object.date }}</td>
                     <td> {{ object.debut }}</td>
                     <td> {{ object.fin }}</td>

@@ -41,14 +41,14 @@
             </thead>
             <tbody>
 
-            {% for doc in docteurs %}
+            {% for doc in agenda %}
 
                     <tr>
-                        <td>{{ doc.last_name }}</td>
-                        <td>{{ doc.first_name }}</td>
-                        <td> {{ doc.service }}</td>
-                        <td> {{ doc.specialite }}</td>
-                        <td> {{ doc.adresse }}</td>
+                        <td>{{ doc.docteur.last_name }}</td>
+                        <td>{{ doc.docteur.first_name }}</td>
+                        <td> {{ doc.docteur.service }}</td>
+                        <td> {{ doc.docteur.specialite }}</td>
+                        <td> {{ doc.hospital_name }}</td>
                         
                     </tr>
             {% endfor %}
